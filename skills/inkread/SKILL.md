@@ -1,6 +1,6 @@
 ---
 name: inkread
-description: Use when reading Excalidraw or handwritten Obsidian drawings.
+description: Read handwritten Excalidraw and Obsidian drawings as images.
 license: MIT
 compatibility: Requires Node.js 18+ and the inkread CLI (npm i -g inkread, or npm link from the repo).
 metadata:
