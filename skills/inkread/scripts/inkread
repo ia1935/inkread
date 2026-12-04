@@ -1,0 +1,6 @@
+#!/bin/sh
+# Run the inkread CLI that ships next to this skill (works through symlinks).
+set -e
+if command -v inkread >/dev/null 2>&1; then exec inkread "$@"; fi
+HERE=$(cd "$(dirname "$(realpath "$0")")" && pwd)
+exec node "$HERE/../../../bin/inkread.js" "$@"
