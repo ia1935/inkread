@@ -1,6 +1,6 @@
 ---
 name: inkread
-description: Read handwritten Excalidraw and Obsidian drawings as images.
+description: Render Excalidraw/Obsidian handwriting to PNGs for vision.
 license: MIT
 compatibility: Requires Node.js 18+ and the inkread CLI (npm i -g inkread, or npm link from the repo).
 metadata:
@@ -19,6 +19,8 @@ Excalidraw stores handwriting as stroke coordinates, so reading the file as text
 - A file is `.excalidraw`, `.excalidraw.md`, or a Markdown note whose frontmatter has `excalidraw-plugin:`
   (its body shows `compressed-json` or "Switch to EXCALIDRAW VIEW").
 - A Markdown note embeds drawings with `![[...]]` and you need their content.
+
+Use this instead of decoding the drawing JSON yourself or asking the user for a screenshot.
 
 Don't use for: plain images (open them directly), or editing drawings.
 
