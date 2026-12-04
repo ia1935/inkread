@@ -5,7 +5,7 @@ import os from 'node:os';
 import crypto from 'node:crypto';
 import { Resvg } from '@resvg/resvg-js';
 import { loadDrawing } from './load.js';
-import { sceneToSvg, sceneBounds } from './svg.js';
+import { sceneToSvg, sceneBounds, elementBounds } from './svg.js';
 import { textElements } from './text.js';
 
 const OVERLAP_PX = 64;
@@ -70,10 +70,13 @@ function defaultOutDir(source, key) {
 }
 
 export async function renderDrawing(file, opts = {}) {
-  const { maxSize = 1568, theme = 'light', padding = 24, scale: scaleOverride } = opts;
+  const { maxSize = 1568, padding = 24, scale: scaleOverride } = opts;
   if (!(maxSize >= 256)) throw new Error('maxSize must be at least 256');
-  if (theme !== 'light' && theme !== 'dark') throw new Error('theme must be "light" or "dark"');
   const drawing = await loadDrawing(file);
+  // Default to the theme the drawing was saved in: notes written in dark mode often put
+  // dark-mode-colored ink over dark screenshots, which vanishes in light mode.
+  const theme = !opts.theme || opts.theme === 'auto' ? (drawing.appState.theme === 'dark' ? 'dark' : 'light') : opts.theme;
+  if (theme !== 'light' && theme !== 'dark') throw new Error('theme must be "auto", "light" or "dark"');
   const warnings = [...drawing.warnings];
   await inlineNested(drawing, theme, 0, warnings);
 
@@ -104,9 +107,12 @@ export async function renderDrawing(file, opts = {}) {
   if (fullW > maxSize || fullH > maxSize) {
     const cols = windows(Math.round(fullW), maxSize);
     const rows = windows(Math.round(fullH), maxSize);
+    const boxes = drawing.elements.map(elementBounds);
+    const occupied = (g) => boxes.some((b) => b.maxX >= g.x && b.minX <= g.x + g.width && b.maxY >= g.y && b.minY <= g.y + g.height);
     for (const [r, [py, ph]] of rows.entries()) {
       for (const [c, [px, pw]] of cols.entries()) {
         const region = { x: bounds.x + px / scale, y: bounds.y + py / scale, width: pw / scale, height: ph / scale };
+        if (!occupied(region)) continue; // blank tiles waste a vision call
         await write(`tile-${r + 1}-${c + 1}.png`, region, pw, ph, { role: 'tile', row: r + 1, col: c + 1, rows: rows.length, cols: cols.length });
       }
     }
@@ -115,6 +121,7 @@ export async function renderDrawing(file, opts = {}) {
   return {
     source: drawing.source,
     kind: drawing.kind,
+    theme,
     bounds,
     scale: Math.round(scale * 1000) / 1000,
     outDir,

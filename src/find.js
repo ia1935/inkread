@@ -1,7 +1,7 @@
 // Discover drawings under a directory.
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { expandHome, isObsidianDrawing, loadDrawing } from './load.js';
+import { expandHome, findVaultRoot, isObsidianDrawing, loadDrawing, resolveLink } from './load.js';
 import { sceneStats } from './render.js';
 
 const SKIP_DIRS = new Set(['node_modules', '.git', '.obsidian', '.trash']);
@@ -46,4 +46,25 @@ export async function findDrawings(dir, { limit = 200 } = {}) {
     }
   }
   return out.sort((a, b) => b.mtime.localeCompare(a.mtime));
+}
+
+/**
+ * Turn any path into the drawings it refers to:
+ * a drawing -> itself; a plain Markdown note -> the drawings it embeds (![[...]]); a directory -> drawings inside it.
+ */
+export async function resolveDrawings(target, { limit = 50 } = {}) {
+  const p = path.resolve(expandHome(target));
+  const st = await fs.stat(p);
+  if (st.isDirectory()) return (await findDrawings(p, { limit })).filter((d) => d.kind !== 'unreadable').map((d) => d.path);
+  if (await isDrawingFile(p, path.basename(p))) return [p];
+  if (!p.toLowerCase().endsWith('.md')) return [p]; // let the loader report a precise error
+  const text = await fs.readFile(p, 'utf8');
+  const vault = await findVaultRoot(path.dirname(p));
+  const out = [];
+  for (const m of text.matchAll(/!\[\[([^\]]+)\]\]|!\[[^\]]*\]\(([^)]+)\)/g)) {
+    const resolved = await resolveLink(m[1] ?? m[2], path.dirname(p), vault);
+    if (resolved && !out.includes(resolved) && (await isDrawingFile(resolved, path.basename(resolved)))) out.push(resolved);
+  }
+  if (!out.length) throw new Error(`${p} is not a drawing and embeds no drawings`);
+  return out;
 }
