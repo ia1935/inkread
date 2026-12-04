@@ -1,0 +1,42 @@
+{
+  "name": "inkread",
+  "version": "0.1.0",
+  "description": "Render Excalidraw drawings and handwritten Obsidian notes to PNGs that AI agents can read.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "bin": {
+    "inkread": "bin/inkread.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "excalidraw",
+    "obsidian",
+    "handwriting",
+    "agent",
+    "mcp",
+    "vision",
+    "skill"
+  ],
+  "author": "Imran Ahmed",
+  "license": "MIT",
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "lz-string": "^1.5.0",
+    "perfect-freehand": "^1.2.3"
+  }
+}
