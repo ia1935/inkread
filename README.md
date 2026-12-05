@@ -1,5 +1,7 @@
 # inkread
 
+[![CI](https://github.com/ia1935/inkread/actions/workflows/ci.yml/badge.svg)](https://github.com/ia1935/inkread/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/inkread)](https://www.npmjs.com/package/inkread)
+
 Render Excalidraw drawings, including handwritten Obsidian notes, to PNG images that an AI agent can look at.
 
 Excalidraw stores handwriting as stroke coordinates inside JSON (compressed, in Obsidian notes). An agent
@@ -40,12 +42,12 @@ in Excalidraw's sketchy style.
 ## Install
 
 ```
-npm install -g inkread        # once published
+npm install -g inkread
 # or from a clone:
-git clone <repo> && cd inkread && npm install && npm link
+git clone https://github.com/ia1935/inkread.git && cd inkread && npm install && npm link
 ```
 
-Node 18 or newer. Dependencies: `lz-string`, `perfect-freehand`, `@resvg/resvg-js` (prebuilt native binary).
+Node 20 or newer. Dependencies: `lz-string`, `perfect-freehand`, `@resvg/resvg-js` (prebuilt native binary).
 
 ## CLI
 
@@ -123,6 +125,9 @@ npm test
 ```
 
 Tests generate their fixtures (plain scenes, compressed and plain Obsidian notes, a fake vault) at run time.
+
+Releases: `npm version patch|minor && git push --follow-tags`. The tag triggers `.github/workflows/release.yml`,
+which tests, publishes to npm through trusted publishing (with provenance) and creates the GitHub release.
 
 ## License
 

@@ -1,4 +1,4 @@
-// Public API. Every integration (CLI, MCP server, skills) goes through these three functions.
+// Public API. Every integration (CLI, MCP server, skills) goes through these functions.
 //
 // renderDrawing(file, opts) -> Promise<RenderResult>
 //   opts: { outDir?, maxSize = 1568, theme = 'auto' | 'light' | 'dark', padding = 24, scale? }
@@ -22,6 +22,9 @@
 //
 // resolveDrawings(path) -> Promise<string[]>
 //   A drawing -> [itself]; a plain Markdown note -> drawings it embeds via ![[...]]; a directory -> drawings inside.
+//
+// loadDrawing(file) -> Promise<{ source, kind, elements, appState, files, warnings }>
+//   The parsed scene, with Obsidian embeds resolved. For integrations that render or inspect it themselves.
 
 export { renderDrawing } from './render.js';
 export { extractText } from './text.js';

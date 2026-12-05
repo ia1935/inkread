@@ -21,7 +21,7 @@
     "test": "node --test test/*.test.js"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
   "keywords": [
     "excalidraw",
@@ -34,6 +34,14 @@
   ],
   "author": "Imran Ahmed",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ia1935/inkread.git"
+  },
+  "homepage": "https://github.com/ia1935/inkread#readme",
+  "bugs": {
+    "url": "https://github.com/ia1935/inkread/issues"
+  },
   "dependencies": {
     "@resvg/resvg-js": "^2.6.2",
     "lz-string": "^1.5.0",
