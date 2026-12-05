@@ -1,6 +1,6 @@
 {
   "name": "inkread",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Render Excalidraw drawings and handwritten Obsidian notes to PNGs that AI agents can read.",
   "type": "module",
   "main": "src/index.js",
