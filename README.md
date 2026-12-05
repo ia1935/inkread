@@ -127,7 +127,8 @@ npm test
 Tests generate their fixtures (plain scenes, compressed and plain Obsidian notes, a fake vault) at run time.
 
 Releases: `npm version patch|minor && git push --follow-tags`. The tag triggers `.github/workflows/release.yml`,
-which tests, publishes to npm through trusted publishing (with provenance) and creates the GitHub release.
+which tests, stages the version on npm through trusted publishing (with provenance) and creates the GitHub release.
+Approve the staged version with 2FA (npmjs.com > Staged Packages, or `npm stage approve`) to make it live.
 
 ## License
 
